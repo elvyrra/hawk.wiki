@@ -18,20 +18,20 @@ Now, you can see in the folder "plugins" that a folder with the name you filled 
 ## Structure of a plugin
 The plugin folder contains the followin elements :
 
-* **classes** : This folder can contains utility classes you could need to develop for your plugin. Basically, a class is also integrated to this folder : Installer. This file **must never be removed**, because the class inside defines the actions to perform for your plugin on installation, activation, uninstallation and deactivation. Usually, installation will create the tables your plugin needs to work, activation will create the menu items to access it, and permissions to protect it, and deactivation and uninstallation do the opposite operations.
+> * **classes** : This folder can contains utility classes you could need to develop for your plugin. Basically, a class is also integrated to this folder : Installer. This file **must never be removed**, because the class inside defines the actions to perform for your plugin on installation, activation, uninstallation and deactivation. Usually, installation will create the tables your plugin needs to work, activation will create the menu items to access it, and permissions to protect it, and deactivation and uninstallation do the opposite operations.
 
-* **controllers** :
+> * **controllers** : 
 
-* **lang** : 
+> * **lang** : 
 
-* **models** : 
+> * **models** : 
 
-* **static** : 
+> * **static** : 
 
-* **views** : 
+> * **views** : 
 
-* **widgets** : 
+> * **widgets** : 
 
-* **manifest.json** : 
+> * **manifest.json** : 
 
-* **start.php** : 
+> * **start.php** : 
