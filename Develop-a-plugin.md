@@ -20,18 +20,18 @@ The plugin folder contains the followin elements :
 
 > * **classes** : This folder can contains utility classes you could need to develop for your plugin. Basically, a class is also integrated to this folder : Installer. This file **must never be removed**, because the class inside defines the actions to perform for your plugin on installation, activation, uninstallation and deactivation. Usually, installation will create the tables your plugin needs to work, activation will create the menu items to access it, and permissions to protect it, and deactivation and uninstallation do the opposite operations.
 
-> * **controllers** : 
+> * **controllers** : This folder contains the controllers of the plugin, i.e the classes and methods the plugins URIs are routed on. Controllers get the data to display and/or treat by the models, inject them in the views, and return the result to expose to the client.
 
-> * **lang** : 
+> * **lang** : This folder contains the language keys for the plugin. Each language file must have a basename with the format : <plugin>.<lang>.lang. Then, inside the file, each line will be formatted as : <keyname> = "translation in the file language"
 
-> * **models** : 
+> * **models** : This folder contains the models of the plugin, i.e the classes that access directly to the database data. Each class in this folder must inherit the class ``Model``, to embed all the methods already defined in this parent class.
 
-> * **static** : 
+> * **static** : This folder contains the static files of the plugin. It usually contains two subfolders : js and less, each one containing respectively the JS files and the LESS files (Hawk uses LESS for styling plugins). To access them by the client, these files must be copied into the main folder ``/static/plugins/{pluginName}``, because only the file ``index.php`` and the folder ``static`` are accessible through a HTTP request. Methods exists in main class Plugin to copy these files and get their URL.
 
-> * **views** : 
+> * **views** : This folder contains the views of the plugin. Views are HTML templates, where controllers inject data to be displayed. The class View allows to parse views, inject data inside and return the HTML result.
 
-> * **widgets** : 
+> * **widgets** : Widgets are mini controllers that you can include in a view. It can be for instance a search form, or a list filter, your include in a page sidebar
 
-> * **manifest.json** : 
+> * **manifest.json** : This file is not used during script execution. It simply contains the definition of your plugin, but it is required, and must contain a valid JSON object.
 
-> * **start.php** : 
+> * **start.php** : This file is the init script of your plugin. That's inside this file you define the routes of the plugins (i.e the URIs for the pages of the plugin, and the controller they matches), the PHP events you could want to listen to link your plugin with another one, the permissions to access your routes, ... etc
