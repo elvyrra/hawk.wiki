@@ -11,8 +11,36 @@ This document is dedicated to web developers, that want to learn how to create t
 
 ## Hawk structure
 
-First of all, let's see how is made Hawk, and how a page is generated with this engine. The following list displays the main folders of Hawk, what they contains. Folder written in <b color="green">Green</b> are folders where you'll be able to write, those written in <b style="color:red">red</b>, the ones you wouldn't have to write code.
+First of all, let's see how is made Hawk, and how a page is generated with this engine. The following list displays the main folders of Hawk, what they contains.
 
+* **cache** : 
+
+* **custom-lib** : 
+
+* **etc** : 
+
+* **includes** : 
+    * **autoload.php** : 
+    * **config.php** : 
+    * **constants.php** : 
+    * **custom-constants.php** : 
+    * **error-handler.php** : 
+
+* **lib** : 
+
+* **logs** : 
+
+* **main-plugins** : 
+
+* **plugins** : 
+
+* **static** : 
+
+* **themes** : 
+
+* **tmp** : 
+
+* **userfiles** : 
 
 
 ## Script process 
