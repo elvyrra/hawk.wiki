@@ -64,3 +64,37 @@ This paragraph explains how a HTTP request is treated by Hawk. Read this, it cou
 
 
 # Autoload
+
+Autoload is one on the many axes we workes to make it simply. Their are few rules to generate your classes to make them available to autoload :
+
+* The file containing your class must be names `<classname>.php`
+* The classes in a plugin must declare the namespace `Hawk\Plugin\<pluginNamespace>` where **pluginNamespace** is the name of your plugin folder, replacing any first word character by a capital letter, and removing all other characters. For instance, if you want to create the class MyClass in the plugin my-plugin, the file will contain :
+
+```php
+<?php
+// MyClass.php
+
+namespace Hawk\Plugins\MyPlugin;
+
+class MyClass {
+
+}
+```
+
+* The classes placed in `custom-lib` must not have namespace, or have the namespace `Hawk`
+* The classes defining a view plugin must be placed in `custom-lib`, with the namespace `Hawk\View`Plugins`
+
+To simplify development, an alias system has been developed, to inject Hawk core classes in every plugins. This is very useful, because in your plugin classes, you don't have to specify `Hawk\<class>` any time you want to use them. For exemple, if you define a class `MyController` inheriting \Hawk\Controller class in your plugin `my-plugin`, you'll write : 
+
+```php
+<?php
+//MyController.php
+
+namespace Hawk\Plugins\MyPlugin;
+
+class MyController extends Controller{ // extends \Hawk\Controller
+    public function index(){
+        return Lang::get('my-plugin.my-key'); // use \Hawk\Lang class
+    }
+}
+```
