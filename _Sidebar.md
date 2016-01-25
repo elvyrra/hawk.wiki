@@ -2,8 +2,8 @@
     * [Hawk structure](.#hawk-structure)
     * [Script process](.#script-process)
     * [Autoload](.#autoload)
-* Develop a plugin    
-    * Create your plugin
+* [Develop a plugin](Develop-a-plugin)
+    * [Create a new plugin](Develop-a-plugin#create-a-new-plugin)
     * Plugin structure
     * Initialize the plugin installer
     * Create your first page
