@@ -1,7 +1,7 @@
-* Home
-    * Hawk, it's simple !
-    * Hawk structure
-    * Script process
+* [Home](.)
+    * [Hawk structure](.#hawk-structure)
+    * [Script process](.#script-process)
+    * [Autoload](.#autoload)
 * Develop a plugin    
     * Create your plugin
     * Plugin structure
