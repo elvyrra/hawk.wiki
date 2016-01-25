@@ -11,26 +11,28 @@ This document is dedicated to web developers, that want to learn how to create t
 
 ## Hawk structure
 
-First of all, let's see how is made Hawk, and how a page is generated with this engine. The following list displays the main folders of Hawk, what they contains.
+First of all, let's see how is made Hawk, and how a page is generated with this engine. The following list displays the main folders of Hawk, what they contains. Folder and files you wouldn't have to write in are written in _italic_.
 
-* **cache** : 
+* **_cache_** : This folder contains the application cache files that are generated during script execution. It contains views precompilations, language files compilations, autoload cache, ...
 
-* **custom-lib** : 
+* **custom-lib** : Here, you can add your own libraries that you want to share between several plugins in your specific application.
 
-* **etc** : 
+* **etc** : This folder contains the configuration files that are specific for each environment your application is exposed. It allows you to manage your application with a versionning system, like Git, and have the same code in development and in production. These files are included by **includes/config.php** depending on the constant `CONFIG_MODE`. Note that two files (dev.php and prod.php) are created when you install Hawk.
 
 * **includes** : 
-    * **autoload.php** : 
-    * **config.php** : 
-    * **constants.php** : 
-    * **custom-constants.php** : 
-    * **error-handler.php** : 
+    * **_autoload.php_** : This file manage the application classes autoload
+    * **config.php** : Here is the configuration of the application. A primary configuration is generated when you install your Hawk instance, and can be customized after.
+    * **_constants.php_** : This file contains the main constants Hawk needs to work
+    * **custom-constants.php** : In this file, you can define your own constants you want to share between several plugins in your application.
+    * **_error-handler.php_** : This file declare the error handler for the application is the class `\Hawk\ErrorHandler`
 
-* **lib** : 
+* **_lib_** : This folder contains the main classes used by Hawk to work. To have a definition of each class, you can see the PHP Doc on [http://hawk.doc.elvyrra.fr](http://hawk.doc.elvyrra.fr)
 
-* **logs** : 
+* **_logs_** : The application can write logs during execution, if enabled by the constant ENABLE_LOG, defined in the configuration files. This folder contains the logs.
 
-* **main-plugins** : 
+* **_main-plugins_** : This folder contains the three main plugins of Hawk : 
+    * main : Display the main HTML document, load the JS configuration, manage login
+    * admin : 
 
 * **plugins** : 
 
