@@ -63,7 +63,7 @@ This paragraph explains how a HTTP request is treated by Hawk. Read this, it cou
 14. The response is sent to the client.
 
 
-# Autoload
+## Autoload
 
 Autoload is one on the many axes we workes to make it simply. Their are few rules to generate your classes to make them available to autoload :
 
@@ -84,6 +84,8 @@ class MyClass {
 * The classes placed in `custom-lib` must not have namespace, or have the namespace `Hawk`
 * The classes defining a view plugin must be placed in `custom-lib`, with the namespace `Hawk\View`Plugins`
 
+
+### Classes aliases
 To simplify development, an alias system has been developed, to inject Hawk core classes in every plugins. This is very useful, because in your plugin classes, you don't have to specify `Hawk\<class>` any time you want to use them. For exemple, if you define a class `MyController` inheriting \Hawk\Controller class in your plugin `my-plugin`, you'll write : 
 
 ```php
@@ -98,3 +100,6 @@ class MyController extends Controller{ // extends \Hawk\Controller
     }
 }
 ```
+
+### Autoload cache
+To optimize performances, a cache system has been developed to allow the script not to search classes files at each script execution. This file is created in `cache/autoload-cache.php`. Each time autoload is called for a new class, the found file is registered in the cache, and will be read from it the next execution.
