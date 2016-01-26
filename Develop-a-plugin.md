@@ -15,7 +15,7 @@ Then click on the button "Create a plugin", fill the form that appears, and vali
 
 Now, you can see in the folder "plugins" that a folder with the name you filled appears. Let's see the structure of your plugin.
 
-## Structure of a plugin
+## Plugin structure
 The plugin folder contains the followin elements :
 
 > * **classes** : This folder can contains utility classes you could need to develop for your plugin. Basically, a class is also integrated to this folder : Installer. This file **must never be removed**, because the class inside defines the actions to perform for your plugin on installation, activation, uninstallation and deactivation. Usually, installation will create the tables your plugin needs to work, activation will create the menu items to access it, and permissions to protect it, and deactivation and uninstallation do the opposite operations.
