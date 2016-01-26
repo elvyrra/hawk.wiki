@@ -4,7 +4,7 @@
     * [Autoload](.#autoload)
 * [Develop a plugin](Develop-a-plugin)
     * [Create a new plugin](Develop-a-plugin#create-a-new-plugin)
-    * Plugin structure
+    * [Plugin structure](develop-a-plugin#plugin-structure)
     * Initialize the plugin installer
     * Create your first page
         * Initialize the plugin routes
