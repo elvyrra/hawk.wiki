@@ -31,18 +31,34 @@ First of all, let's see how is made Hawk, and how a page is generated with this 
 * **_logs_** : The application can write logs during execution, if enabled by the constant ENABLE_LOG, defined in the configuration files. This folder contains the logs.
 
 * **_main-plugins_** : This folder contains the three main plugins of Hawk : 
-    * main : Display the main HTML document, load the JS configuration, manage login
-    * admin : 
+    * main : Displays the main HTML document, load the JS configuration, manage login
+    * admin : This plugin manages the admin pages, for application settings, users, permisions, plugins, themes and translations management.
+    * install : This is the plugin called to install Hawk.
 
-* **plugins** : 
+* **plugins** : This folder contains all the plugins that you'll install on your hawk instance. Each plugin is a subfolder of this one, which the name is the plugin name.
 
-* **static** : 
+* **static** : This folder contains the static files that are accessible through a HTTP request. Only this folder and the file **index.php** are accessible by HTTP. It means that static files in plugins must be copied (or compiled) in this folder to be accessible (methods exists in plugins and themes to copy them in the right place). What's folloiwing is a tree of the folders structure under this folder : 
 
-* **themes** : 
+```
+static/
+  |_ plugins/
+    |_ main/
+      |_ js/
+      |_ css/
+      |_ img/
+      |_ userfiles/
+  |_ themes/
+    |_ hawk/
+      |_ less/
+        |_ theme.less
+      |_ img
+```
 
-* **tmp** : 
+* **themes** : This folder contains the application themes. Each theme is a subfolder in that one, which the name is the theme name.
 
-* **userfiles** : 
+* **tmp** : This folder can be used to host temporary files.
+
+* **_userfiles_** : This folder contains the files created by users during application usage. It can be uploaded files, generated files from user actions. Note that 
 
 
 ## Script process 
