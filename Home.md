@@ -58,7 +58,7 @@ static/
 
 * **tmp** : This folder can be used to host temporary files.
 
-* **_userfiles_** : This folder contains the files created by users during application usage. It can be uploaded files, generated files from user actions. Note that 
+* **_userfiles_** : This folder contains the files created by users during application usage. It can be uploaded files, generated files from user actions. Note that if the file must be accessible by HTTP, it could be more wise to put them in the folder **static/plugins/{plugin}/userfiles**.
 
 
 ## Script process 
