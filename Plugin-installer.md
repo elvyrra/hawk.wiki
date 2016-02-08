@@ -150,3 +150,37 @@ class Installer extends PluginInstaller{
     }
 }
 ```
+
+
+Now, you are developing a new version v1.2.0 of your plugin, and you add the column `description` in the table `book`. Then you will have to modify the method install, and create the method v1_2_0 like this : 
+
+```php
+<?php
+
+namespace Hawk\Plugins\Stock;
+
+class Installer extends PluginInstaller{
+    /**
+     * Install the plugin
+     */
+    public function install(){
+        // Create the table (the table name is built from the model class Book)
+        App::db()->query('CREATE TABLE IF NOT EXISTS ' . Book::getTable() . '(
+            id INT(11) PRIMARY KEY AUTO_INCREMENT,
+            name VARCHAR(128),
+            description VARCHAR(1024),
+            quantity INT(11)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8');
+    }
+
+
+    ...
+
+    /**
+     * Update to V1.2.0
+     */
+    public function v1_2_0(){
+        App::db()->query('ALTER TABLE ' . Book::getTable() . ' ADD COLUMN description VARCHAR(1024) AFTER name');
+    }
+}
+```
