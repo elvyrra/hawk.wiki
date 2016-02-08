@@ -21,3 +21,72 @@ Another method, `settings()`, is defaultly commented in the pluign installer. Th
 # Updates
 Other methods can be defined in your plugin in each release you push in production. For instance, if you pushed a new version v1.5.2, you can implement the method `public function v1_5_2()`. The actions implemented in this method will be executed when the plugin is updated to this version. These methods usually are implemented when you have database modifications between two versions, and needs to apply them when the user updates the plugin. They are not required, and will be called only if existing.
 
+
+# Exemple
+You create a new plugin **stock**, that needs a table **book**, and will be accessible with a menu and sub menu. The installer will look like :
+
+```php
+<?php
+
+namespace Hawk\Plugins\MyPlugin;
+
+class Installer extends PluginInstaller{
+    /**
+     * Install the plugin
+     */
+    public function install(){
+        // Create the table (the table name is built from the model class Book)
+        App::db()->query('CREATE TABLE IF NOT EXISTS ' . Book::getTable() . '(
+            id INT(11) PRIMARY KEY AUTO_INCREMENT,
+            name VARCHAR(128),
+            quantity INT(11)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8');
+    }
+
+
+    /**
+     * Activate the plugin
+     */
+    public function activate(){
+        Permission::add($this->_plugin . '.manage', 0, 0); // Create the permission to manage the book
+
+        $menu = MenuItem::add(array(
+            'plugin' => $this->_plugin,
+            'name' => 'menu',
+            'labelKey' => $this->_plugin . '.menu-title' // This key will be taken in the language file to display th label on the menu
+        ));
+
+        MenuItem::add(array(
+            'plugin' => $this->_plugin,
+            'name' => 'book',
+            'labelKey' => $this->_plugin . '.menu-item-book-title',
+            'action' => 'book-index', // This is the name of the route this menu goes to
+            'target' => 'newtab' // The page will be open in a new application tab
+        ));
+    }
+
+
+    /**
+     * Deactivate the plugin
+     */
+    public function deactivate(){
+        // Remove the menus
+        $items = MenuItem::getPluginMenuItems($this->_plugin);
+        foreach($items as $item){
+            $item->delete();
+        }
+
+        // Remove the permissions
+        $permissions = Permission::getPluginPermissions($this->_plugin);
+        foreach($permissions as $permission){
+            $permission->delete();
+        }
+    }
+
+    /**
+     * Uninstall the plugin
+     */
+    public function uninstall(){
+        App::db()->query('DROP TABLE IF EXISTS ' . Book::getTable());
+    }
+}
