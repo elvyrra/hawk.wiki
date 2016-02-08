@@ -28,7 +28,7 @@ You create a new plugin **stock**, that needs a table **book**, and will be acce
 ```php
 <?php
 
-namespace Hawk\Plugins\MyPlugin;
+namespace Hawk\Plugins\Stock;
 
 class Installer extends PluginInstaller{
     /**
@@ -51,7 +51,7 @@ class Installer extends PluginInstaller{
         Permission::add($this->_plugin . '.manage', 0, 0); // Create the permission to manage the book
 
         $menu = MenuItem::add(array(
-            'plugin' => $this->_plugin,
+            'plugin' => $this->_plugin, // The name of the current plugin is stored in $this->_plugin
             'name' => 'menu',
             'labelKey' => $this->_plugin . '.menu-title' // This key will be taken in the language file to display th label on the menu
         ));
@@ -90,3 +90,63 @@ class Installer extends PluginInstaller{
         App::db()->query('DROP TABLE IF EXISTS ' . Book::getTable());
     }
 }
+```
+
+Now, let's imagine you want to purpose to the administrator to limit the quantity to each element. You will write the following :
+```php
+<?php
+
+namespace Hawk\Plugins\Stock;
+
+class Installer extends PluginInstaller{
+    ...
+
+    /**
+     * Settings
+     */
+    public function settings(){
+        $form = new Form(array(
+            'id' => 'stock-settings-form',
+            'fields' => array(
+                new CheckboxInput(array(
+                    'name' => 'limit-quantity',
+                    'label' => 'do you want to limit quantity of each element in the stock ?',
+                    'labelWidth' => 'auto'
+                )),
+
+                new IntegerInput(array(
+                    'name' => 'max-quantity',
+                    'label' => 'Max quantity',
+                    'min' => 0
+                )),
+
+                new SubmitInput(array(
+                    'name' => 'valid',
+                    'value' => 'Save'
+                ))
+            ),
+            'onsuccess' => 'app.dialog("close")' // Will close the dialog box when the form is correctly submitted
+        ));
+
+        if(!$form->submitted()){
+            return $form->display(); // Display the form
+        }
+        else{
+            try{
+                // Register the plugin options
+                Option::set(array(
+                    'stock.limit-quantity' => $form->getData('limit-quantity')
+                    'stock.max-quantity' => $form->getData('max-quantity')
+                );
+
+                // Return the form has been correctly treated
+                return $form->response(Form::STATUS_SUCCESS);
+            }
+            catch(\Exception $e){
+                // Return an error occured
+                return $form->response(Form::STATUS_ERROR, $e->getMessage());
+            }
+        }
+    }
+}
+```
