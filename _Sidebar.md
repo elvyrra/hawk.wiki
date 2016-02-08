@@ -5,7 +5,7 @@
 * [Develop a plugin](Develop-a-plugin)
     * [Create a new plugin](Develop-a-plugin#create-a-new-plugin)
     * [Plugin structure](develop-a-plugin#plugin-structure)
-    * Initialize the plugin installer
+    * [[Plugin Installer]]
     * Create your first page
         * Initialize the plugin routes
         * Get data from the database
