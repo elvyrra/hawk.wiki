@@ -13,11 +13,11 @@ This document is dedicated to web developers, that want to learn how to create t
 
 First of all, let's see how is made Hawk, and how a page is generated with this engine. The following list displays the main folders of Hawk, what they contains. Folder and files you wouldn't have to write in are written in _italic_.
 
-* **_cache_** : This folder contains the application cache files that are generated during script execution. It contains views precompilations, language files compilations, autoload cache, ...
+* **_cache_** : This folder contains the application cache files that are generated during script execution. It contains views pre-compilations, language files compilations, autoload cache, ...
 
 * **custom-lib** : Here, you can add your own libraries that you want to share between several plugins in your specific application.
 
-* **etc** : This folder contains the configuration files that are specific for each environment your application is exposed. It allows you to manage your application with a versionning system, like Git, and have the same code in development and in production. These files are included by **includes/config.php** depending on the constant `CONFIG_MODE`. Note that two files (dev.php and prod.php) are created when you install Hawk.
+* **etc** : This folder contains the configuration files that are specific for each environment your application is exposed. It allows you to manage your application with a versioning system, like Git, and have the same code in development and in production. These files are included by **includes/config.php** depending on the constant `CONFIG_MODE`. Note that two files (dev.php and prod.php) are created when you install Hawk.
 
 * **includes** : 
     * **_autoload.php_** : This file manage the application classes autoload
@@ -32,12 +32,12 @@ First of all, let's see how is made Hawk, and how a page is generated with this 
 
 * **_main-plugins_** : This folder contains the three main plugins of Hawk : 
     * main : Displays the main HTML document, load the JS configuration, manage login
-    * admin : This plugin manages the admin pages, for application settings, users, permisions, plugins, themes and translations management.
+    * admin : This plugin manages the admin pages, for application settings, users, permissions, plugins, themes and translations management.
     * install : This is the plugin called to install Hawk.
 
 * **plugins** : This folder contains all the plugins that you'll install on your hawk instance. Each plugin is a subfolder of this one, which the name is the plugin name.
 
-* **static** : This folder contains the static files that are accessible through a HTTP request. Only this folder and the file **index.php** are accessible by HTTP. It means that static files in plugins must be copied (or compiled) in this folder to be accessible (methods exists in plugins and themes to copy them in the right place). What's folloiwing is a tree of the folders structure under this folder : 
+* **static** : This folder contains the static files that are accessible through a HTTP request. Only this folder and the file **index.php** are accessible by HTTP. It means that static files in plugins must be copied (or compiled) in this folder to be accessible (methods exists in plugins and themes to copy them in the right place). What's following is a tree of the folders structure under this folder : 
 
 ```
 static/
