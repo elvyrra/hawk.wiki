@@ -23,7 +23,7 @@ Other methods can be defined in your plugin in each release you push in producti
 
 
 # Exemple
-You create a new plugin **stock**, that needs a table **book**, and will be accessible with a menu and sub menu. The installer will look like :
+You create a new plugin **stock**, that needs a table **StockElement**, and will be accessible with a menu and sub menu. The installer will look like :
 
 ```php
 <?php
@@ -35,8 +35,8 @@ class Installer extends PluginInstaller{
      * Install the plugin
      */
     public function install(){
-        // Create the table (the table name is built from the model class Book)
-        App::db()->query('CREATE TABLE IF NOT EXISTS ' . Book::getTable() . '(
+        // Create the table (the table name is built from the model class StockElement)
+        App::db()->query('CREATE TABLE IF NOT EXISTS ' . StockElement::getTable() . '(
             id INT(11) PRIMARY KEY AUTO_INCREMENT,
             name VARCHAR(128),
             quantity INT(11)
@@ -48,19 +48,19 @@ class Installer extends PluginInstaller{
      * Activate the plugin
      */
     public function activate(){
-        Permission::add($this->_plugin . '.manage', 0, 0); // Create the permission to manage the book
+        Permission::add($this->_plugin . '.manage', 0, 0); // Create the permission to manage the stock
 
         $menu = MenuItem::add(array(
             'plugin' => $this->_plugin, // The name of the current plugin is stored in $this->_plugin
             'name' => 'menu',
-            'labelKey' => $this->_plugin . '.menu-title' // This key will be taken in the language file to display th label on the menu
+            'labelKey' => $this->_plugin . '.menu-title' // This key will be taken in the language file to display the label on the menu
         ));
 
         MenuItem::add(array(
             'plugin' => $this->_plugin,
-            'name' => 'book',
+            'name' => 'stock',
             'labelKey' => $this->_plugin . '.menu-item-book-title',
-            'action' => 'book-index', // This is the name of the route this menu goes to
+            'action' => 'stock-index', // This is the name of the route this menu goes to
             'target' => 'newtab' // The page will be open in a new application tab
         ));
     }
@@ -87,7 +87,7 @@ class Installer extends PluginInstaller{
      * Uninstall the plugin
      */
     public function uninstall(){
-        App::db()->query('DROP TABLE IF EXISTS ' . Book::getTable());
+        App::db()->query('DROP TABLE IF EXISTS ' . StockElement::getTable());
     }
 }
 ```
@@ -164,8 +164,8 @@ class Installer extends PluginInstaller{
      * Install the plugin
      */
     public function install(){
-        // Create the table (the table name is built from the model class Book)
-        App::db()->query('CREATE TABLE IF NOT EXISTS ' . Book::getTable() . '(
+        // Create the table (the table name is built from the model class StockElement)
+        App::db()->query('CREATE TABLE IF NOT EXISTS ' . StockElement::getTable() . '(
             id INT(11) PRIMARY KEY AUTO_INCREMENT,
             name VARCHAR(128),
             description VARCHAR(1024),
@@ -180,7 +180,7 @@ class Installer extends PluginInstaller{
      * Update to V1.2.0
      */
     public function v1_2_0(){
-        App::db()->query('ALTER TABLE ' . Book::getTable() . ' ADD COLUMN description VARCHAR(1024) AFTER name');
+        App::db()->query('ALTER TABLE ' . StockElement::getTable() . ' ADD COLUMN description VARCHAR(1024) AFTER name');
     }
 }
 ```
