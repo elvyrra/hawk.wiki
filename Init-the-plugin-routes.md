@@ -13,7 +13,7 @@ For our example of a stock plugin, we need :
 namespace Hawk\Plugins\Stock;
 
 /**
- * Prefix all the plugin routes URL with '/sotck'
+ * Prefix all the plugin routes URL with '/stock'
  */
 App::router()->prefix('/stock', function(){
 
@@ -44,4 +44,14 @@ App::router()->prefix('/stock', function(){
 });
 ```
 
+Note : You could think that instead of using 
+```php
+App::router()->auth(App::session()->isAllowed('stock.manage'), function(){...});
+``` 
 
+you could use 
+```php
+if(App::session()->isAllowed('stock.manage'){...}
+```
+
+The difference between the two methods is that if you use Router::auth, the non authorized users will be returned a 403 instead of a 404. For example, if your session expired, and you call the route 'stock-index', then a dialog box will be displayed to log you again, instead of having an error banner.
