@@ -4,14 +4,14 @@ hawk is a modular system, it means that every feature you want to add in your ap
 * The main plugins (main, install, admin), that ensure the system to work at start, that you should not modify
 * The feature plugins, that you develop under the folder "plugins"
 
-This wiki will explain how to create your own plugin, install it, add the menu items to access it, and how to protect it with user permissions.
+This wiki will explain how to create your own plugin, install it, add the menu items to access it, and how to protect it with user permissions. It is written around an example of a plugin that manage a simple stock.
 
 ***
 ## Create a new plugin
 A new plugin is a folder in the main folder `plugins`, where you define the features you want to add. To create your plugin, Hawk integrates a form that will create the plugin structure. Go on your application, in the plugins manager :
 (img menu-plugins.png)
 
-Then click on the button "Create a plugin", fill the form that appears, and valid. The structure of the plugin is created.
+Then click on the button "Create a plugin", fill the form that appears, and valid (for our example, the plugin name wille be "stock"). The structure of the plugin is created.
 
 Now, you can see in the folder "plugins" that a folder with the name you filled appears. Let's see the structure of your plugin.
 
