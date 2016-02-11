@@ -6,7 +6,7 @@ This document is dedicated to web developers, that want to learn how to create t
 * How to develop a plugin
 * How to develop a theme
 
-
+This document is completed by the PHPDoc, accessible [here](http://hawk.doc.elvyrra.fr).
 ***
 
 ## Hawk structure
