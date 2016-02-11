@@ -6,7 +6,7 @@
     * [Create a new plugin](Develop-a-plugin#create-a-new-plugin)
     * [Plugin structure](develop-a-plugin#plugin-structure)
     * [[Plugin Installer]]
-    * Initialize the plugin routes
+    * [[Init the plugin routes]]
     * Create the plugin controllers
     * Get data from the database
     * Generate a view
