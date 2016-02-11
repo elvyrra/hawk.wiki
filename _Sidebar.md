@@ -7,7 +7,7 @@
     * [Plugin structure](develop-a-plugin#plugin-structure)
     * [[Plugin Installer]]
     * [[Init the plugin routes]]
-    * Create the plugin controllers
+    * [[Create the plugin controllers]]
     * Get data from the database
     * Generate a view
     * Add language keys for your texts
