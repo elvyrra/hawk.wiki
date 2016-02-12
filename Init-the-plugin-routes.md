@@ -2,6 +2,24 @@
 
 The first thing to do is to init the plugin routes, i.e. defines what URL are available in the plugin, their properties, and the action to perform when the url is called. As seen in the section "[Script process](../wiki#script-process)", at script init, the files `start.php` of any plugin are included to init each plugin. So that's in the file `start.php`of our plugin that we'll define the routes.
 
+You can see, wen you created your plugin by the interface, that a sample file start.php has been created with this content : 
+
+```php
+<?php
+
+namespace Hawk\Plugins\Stock;
+
+App::router()->prefix('/stock', function(){
+    App::router()->get(
+        'stock-index',
+        '',
+        array(
+            'action' => 'BaseController.index'
+        )
+    );
+});
+```
+
 For our example of a stock plugin, we need : 
 * A route that display the list of our stock elements
 * A route to edit an element (we can have the same route to display and / treat the edit form)
