@@ -18,7 +18,7 @@ class StockController extends Controller{
      * This method returns the list of the stock elements
      */
     public function index(){
-
+        return 'Hello World! This plugin is ' . $this->_plugin;
     }
 
     /**
@@ -31,8 +31,9 @@ class StockController extends Controller{
 ```
 
 
-## Start displaying a simple static page
+## Start displaying a simple page
 
 Let's start with a simple page. This example will explain how to get data from the database, generate a view, inject data in the view, use language keys, and inject javascript and CSS to your page.
 
 The lists and form will be seen later (respectively in the sections [[Forms]] and [[Lists]]).
+
