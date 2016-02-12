@@ -35,4 +35,4 @@ class StockController extends Controller{
 
 Let's start with a simple page. This example will explain how to get data from the database, generate a view, inject data in the view, use language keys, and inject javascript and CSS to your page.
 
-display lists and forms will be seen later (respectively in the sections [[Forms]] and [[Lists]]).
+The lists and form will be seen later (respectively in the sections [[Forms]] and [[Lists]]).
