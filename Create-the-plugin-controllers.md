@@ -30,7 +30,7 @@ class StockController extends Controller{
 }
 ```
 
-IMPORTANT : No "echo" your result in the controllers methods, but return it. This is important for hawk process, because the data you return will be sent in an event after the controller execution. This event can be listen to modify the result before be sent in the body of the HTTP response. This can be useful if you're developing a plugin that add features on existing plugins.
+IMPORTANT : Do not "echo" your result in the controllers methods, but return it. This is important for hawk process, because the data you return will be sent in an event after the controller execution. This event can be listen to modify the result before be sent in the body of the HTTP response. This can be useful if you're developing a plugin that add features on existing plugins.
 
 
 
