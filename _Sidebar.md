@@ -10,7 +10,7 @@
     * [[Plugin Installer]]
     * [[Init the plugin routes]]
     * [[Create the plugin controllers]]
-    * Manage database data
+    * [[Manage database data]]
     * Generate a view
     * Add language keys for your texts
     * Add widgets
