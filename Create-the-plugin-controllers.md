@@ -54,7 +54,7 @@ class StockElement extends Model{
 }
 ```
 
-Then, to get or store data from the database, you can use all the methods defined in [`\Hawk\Model`](http://hawk-app.github.io/phpdoc/class-Hawk.Model.html){:target="_blank"}.
+Then, to get or store data from the database, you can use all the methods defined in <a href="http://hawk-app.github.io/phpdoc/class-Hawk.Model.html" target="_blank">`\Hawk\Model`</a>.
 
 For example, let's for our first page, we'll display the last inserted element.
 
