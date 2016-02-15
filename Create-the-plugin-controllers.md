@@ -40,7 +40,7 @@ The lists and form will be seen later (respectively in the sections [[Forms]] an
 ## Get data from the database
 As seen previously, Hawk is a MVC implementation, so it uses models to access the data. Nothing avoids you to make your SQl queries in the controller, but to have a clean code, it's not recommended.
 
-A model is a class that you can define in the folder `models` and that must extend the class '\Hawk\Model`. By this extension, main part of the main used functions are already declared natively. The only things you must declare in your model class is the `$tablename` and the `$primaryColumn` :
+A model is a class that you can define in the folder `models` and that must extend the class `\Hawk\Model`. By this extension, main part of the main used functions are already declared natively. The only things you must declare in your model class is the `$tablename` and the `$primaryColumn` :
 
 ```php
 <?php
@@ -54,7 +54,7 @@ class StockElement extends Model{
 }
 ```
 
-Then, to get or store data from the database, you can use all the methods defined in `\Hawk\Model`.
+Then, to get or store data from the database, you can use all the methods defined in [`\Hawk\Model`](http://hawk-app.github.io/phpdoc/class-Hawk.Model.html){:target="_blank"}.
 
 For example, let's for our first page, we'll display the last inserted element.
 
