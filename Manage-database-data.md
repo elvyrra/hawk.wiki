@@ -96,3 +96,151 @@ $element = StockElement::getByExample(
 ));
 
 ```
+
+Let's see other examples :
+```php
+/**
+ * Equality
+ * SQL Expression : color = 'red'
+ */
+$where = new DBExample(array(
+    'color' => 'red'
+)):
+
+/**
+ * Not equal
+ * SQL Expression : color <> 'red'
+ */
+$where = new DBExample(array(
+    'color' => array(
+        '$ne' => 'red'
+    )
+));
+
+/**
+ * Lower than
+ * SQL Expression : number < 12
+ */
+$where = new DBExample(array(
+    'number' => array(
+        '$lt' => 12
+    )
+));
+
+/**
+ * Lower or equal than
+ * SQL Expression : number <= 12
+ */
+$where = new DBExample(array(
+    'number' => array(
+        '$lte' => 12
+    )
+));
+
+/**
+ * Greater than
+ * SQL Expression : number > 12
+ */
+$where = new DBExample(array(
+    'number' => array(
+        '$gt' => 12
+    )
+));
+
+/**
+ * Greater or equal than
+ * SQL Expression : number >= 12
+ */
+$where = new DBExample(array(
+    'number' => array(
+        '$gte' => 12
+    )
+));
+
+/**
+ * Like 
+ * SQl Expression : firstname LIKE 'Gar%'
+ */
+$where = new DBExample(array(
+    'firstname' => array(
+        '$like' => 'Gar%'
+    )
+));
+
+/**
+ * Not like 
+ * SQl Expression : firstname NOT LIKE 'Gar%'
+ */
+$where = new DBExample(array(
+    'firstname' => array(
+        '$nlike' => 'Gar%'
+    )
+));
+
+
+/**
+ * IN
+ * SQl Expression : firstname IN ('Mike', 'Alex', 'Garry')
+ */
+$where = new DBExample(array(
+    'firstname' => array(
+        '$in' => array('Mike', 'Alex', 'Garry')
+    ) 
+));
+
+/**
+ * NOT IN
+ * SQl Expression : firstname NOT IN ('Mike', 'Alex', 'Garry')
+ */
+$where = new DBExample(array(
+    'firstname' => array(
+        '$nin' => array('Mike', 'Alex', 'Garry')
+    ) 
+));
+
+
+/**
+ * NULL
+ * SQl Expression : birthday IS NULL
+ */
+$where = new DBExample(array(
+    'birthday' => '$null'
+));
+
+
+/**
+ * NOT NULL
+ * SQl Expression : birthday IS NOT NULL
+ */
+$where = new DBExample(array(
+    'birthday' => '$notnull'
+));
+
+
+/**
+ * AND / OR
+ * SQL Expression : (firstname='Mike' AND lastname='Tyson') OR companyName IS NOT NULL
+ */
+$where = new DBExample(array(
+    '$or' => array(
+        array(
+            'firstname' => 'Mike',
+            'lastname' => 'Tyson'
+        ),
+        array(
+            'companyName' => '$notnull'
+        )
+    )
+));
+```
+
+The class DBExample can be used in Models as wee saw, and can be used in the class DB : 
+```php
+$example = new DBExample(array(
+    'id' => 1
+));
+$users = App::db()->select(array(
+    'from' => 'User',
+    'where' => $where
+));
+```
