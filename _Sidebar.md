@@ -13,7 +13,7 @@
     * [[Manage database data]]
     * [[Generate a view]]
     * [[Language keys]]
-    * Add a CSS for styling your page
+    * [Add static files](static-files)
     * Add a JavaScript file
     * Expose language keys to JavaScript
     * Lists of elements
