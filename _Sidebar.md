@@ -12,7 +12,7 @@
     * [[Create the plugin controllers]]
     * [[Manage database data]]
     * [[Generate a view]]
-    * Add language keys for your texts
+    * [[Language keys]]
     * Add widgets
     * Add a CSS for styling your page
     * Add a JavaScript file
