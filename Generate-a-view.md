@@ -109,3 +109,8 @@ Then, in your views, you'll write  `{text key="stock.elements-result" number="{$
 * `{uri action="route-name" param1="value1" ...}`: Display an URI, based on the defined routes in your application
 
 * `{widget class="{$widgetClassname}"}`: Display a widget in your view. (widgets will be explained in [[widgets]])
+
+=== 
+
+## 2. Create your own view plugins
+This feature is not yet implemented, but will be available soon.
