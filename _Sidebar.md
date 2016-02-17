@@ -14,8 +14,6 @@
     * [[Generate a view]]
     * [[Language keys]]
     * [Add static files](static-files)
-    * Add a JavaScript file
-    * Expose language keys to JavaScript
     * Lists of elements
     * Forms
         * Generate a form
