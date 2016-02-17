@@ -112,5 +112,65 @@ Then, in your views, you'll write  `{text key="stock.elements-result" number="{$
 
 === 
 
-## 2. Create your own view plugins
+### Create your own view plugins
 This feature is not yet implemented, but will be available soon.
+
+===
+
+## 2. Generate a view and inject data
+
+We saw how to write a view. This section will now explain how to use them in a controller to return a view to the client.
+The class [View](http://hawk-app.github.io/phpdoc/class-Hawk.View.html) is here to do that. The most useful method in this class is the static method `View::make(string $tplfilename, array $data)`. Let's how to use it with a little sample : 
+
+```html
+<!-- plugins/my-plugin/views/my-view.tpl -->
+
+<h1>{text key='my-plygin.my-page-title'}</h1>
+<div>
+    <ul>
+        <li>Your firstname : {{ $profile->firstname }}</li>
+        <li>Your lastname : {{ $profile->lastname }}</li>
+        <li>Your contacts :
+            <ul>
+                {foreach($profile->contacts as $contact)}
+                    <li>
+                        {if($contact->fullname)}
+                            {{ $contact->fullname }}
+                        {else}
+                            {{ $contact->firstname }}
+                        {/if}
+                    </li>
+                {/foreach}
+            </ul>
+        </li>
+    </ul>
+</div>
+```
+
+To generate the result from this view, in your controller, you'll have to write : 
+
+```php
+
+<?php
+// plugins/my-plugin/controllers/MyController.php
+
+namespace hawk\Plugins\MyPlugin;
+
+class MyController extends Controller{
+    public function index(){
+        // Get data to insert in the view
+        $user = App::session()->getUser();
+        $profile = (object) $user->getProfileData();
+        $profile->contacts = UserContact::getByExample(new DBExample(array(
+            'userId' => $user->id
+        )));
+
+        // generate the view result
+        return View::make(
+            $this->getPlugin()->getView('my-view.tpl'), 
+            array(
+                'profile' => $profile
+            )
+        );
+    }
+}
