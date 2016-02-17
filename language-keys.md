@@ -54,3 +54,32 @@ To display a language translation in a view, use the view plugin `text`. With th
 ```html
 {text key="stock.elements-results" number="{$number}"}
 ```
+
+## 4. Expose translations to be accessible in JavaScript
+You could need to use language keys in JavaScript, for example to display a confirmation message before performing an action. To do that, you must expose your key to JavaScript. Defaultly, for performances, only keys in the language files 'javascript' and 'form' are exposed. To add your language keys from your controller : 
+
+```php
+<?php
+// plugins/my-plugin/controllers/MyController.php
+
+namespace hawk\Plugins\MyPlugin;
+
+class MyController extends Controller{
+    public function index(){
+        // Get data to insert in the view
+        ...
+
+        $this->addKeysToJavascript($key1, $key2, $key3, ...);
+        
+        // generate the view result
+        return View::make(...);
+    }
+}
+```
+
+
+Then in your javascript file, you'll be able to get it translation by : 
+```javascript
+alert(Lang.get('stock.welcome-message'));
+```
+
