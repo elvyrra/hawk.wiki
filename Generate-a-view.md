@@ -72,8 +72,40 @@ Another aspect that is very powerful in views is the views plugins. Views plugin
 {pluginName param1="static value" param2="{$dynamicValue}"}
 ```
 
-`pluginName represents the name of the plugin, `param1` and `param2` the parameters that will be transmitted to the plugin.
+`pluginName` represents the name of the plugin, `param1` and `param2` the parameters that will be transmitted to the plugin.
 
-Basically, there exist the following plugins in Hawk : 
+We'll see just after that how to develop your own view plugin. Basically, there exist the following plugins in Hawk : 
 
-* 
+* `{accordion id="accordionId(optional)" panels="{$panels}" selected="{$selectedPanel}" }` : This displays an accordion on the panels defined in `$panels`. 
+    * **id** : Represents the id attribute that will be set on the accordion wrapper. Defaultly, a uniqid is generated.
+    * **selected** : Represents the name (or index) of the first selected panel.
+    * **panels** : Must an array, where each element is an associated array it self, contaning the following properties : 
+        * **type** (optional, default 'default') : The type of panel (default, primary, info, success, warning or danger)
+        * **id** (optional, default uniqid()) : The id attribute that will be set on the panel node.
+        * **title** : The panel title, displayed in the panel header
+        * **content** : The panel content
+
+* `{button icon="trash" label="Delete" _attrs="{$attributes}" }` : Display a button with the icon 'trash' and the label 'Delete'. `$attributes` is an array contaning all the HTML attributes you want to apply on the button. You can also write each element of `$attributes` directly in the plugin parameters. For example : `{button icon="trash" label="Delete" class="btn-danger" onclick="clickFunction"}
+
+* `{form id="form-id" content="{$formContent}"} : This will display the instanciated form that has the id 'form-id'. if 'content' is not defined, the default form displaying will be used, else, the form tag will have the content `$formContent`.
+
+* `{import file="filename.tpl"}` : This import another view in the current view. all the execution context will be transmitted to the imported view. The paths defined in the attribute 'file' is relative to the current view path, except if you start the path by '/'.
+
+* `{panel type='info' id='panel-id' icon='book' title='panel title' content='{$content}'}` : This display a panel, with the same format as accordion panels
+
+* `{tabs id="tabId(optional)" tabs="{$tabs}" selected="{$selectedTab}" }` : This displays a tabset. Attributes have the same format as in 'accordion' plugin, except 'panels' which is renamed 'tabs'.
+
+* `{text key="my-plugin.my-key" param1="{$param1}" param2="{$param2}" number="{$number}"}` : This will display a language key translation (Language keys are explained in [[Language keys]]). For instance, if you have, in the plugin 'main', the key `welcome-message="Hello {firstname} {lastname}"`, Then to display it in the view, you have to write `{text key=main.welcome-message" firstname="Mike" lastname="Tyson"}. The parameter **number** is used when the language key has many translations, for singular and plural. For example, you could have something like that :
+
+```ini
+; plugin stock
+elements-results[0] = "No element"
+elements-results[s] = "{number} element"
+elements-results[p] = "{number} elements"
+```
+
+Then, in your views, you'll write  `{text key="stock.elements-result" number="{$number}"}`
+
+* `{uri action="route-name" param1="value1" ...}`: Display an URI, based on the defined routes in your application
+
+* `{widget class="{$widgetClassname}"}`: Display a widget in your view. (widgets will be explained in [[widgets]])
