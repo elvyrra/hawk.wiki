@@ -3,7 +3,7 @@
     * [Script process](.#script-process)
     * [Autoload](.#autoload)
 * [PHPDoc](http://hawk-app.github.io/phpdoc)
-* [JsDoc (coming soon)](http://hawk-app.github.io/jsdoc)
+* [JsDoc](http://hawk-app.github.io/jsdoc)
 * [Develop a plugin](Develop-a-plugin)
     * [Create a new plugin](Develop-a-plugin#create-a-new-plugin)
     * [Plugin structure](develop-a-plugin#plugin-structure)
