@@ -14,7 +14,7 @@
     * [[Generate a view]]
     * [[Language keys]]
     * [Add static files](static-files)
-    * Lists of elements
+    * [[Lists]]
     * Forms
         * Generate a form
         * Display a form
