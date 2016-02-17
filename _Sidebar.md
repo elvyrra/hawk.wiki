@@ -15,7 +15,7 @@
     * [[Language keys]]
     * [Add static files](static-files)
     * [[Lists]]
-    * Forms
+    * [[Forms]]
         * Generate a form
         * Display a form
         * Treat a form
