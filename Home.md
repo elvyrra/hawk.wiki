@@ -1,6 +1,6 @@
 # Hawk : Developer guide
 
-Hawk is a web application, developped to allow lambda users to create their own web app without any skill in programming. But Hawk has another goal : to simplify developpers life to create their specific application, or to develop plugins to expose the the community.
+Hawk is a web application, developped to allow lambda users to create their own web app without any skill in programming. But Hawk has another goal : to simplify developpers life to create their specific application, or to develop plugins to expose the community.
 
 This document is dedicated to web developers, that want to learn how to create their application, with two main axes : 
 * How to develop a plugin
@@ -11,7 +11,7 @@ This document is completed by the PHPDoc, accessible [here](http://hawk.doc.elvy
 
 ## Hawk structure
 
-First of all, let's see how is made Hawk, and how a page is generated with this engine. The following list displays the main folders of Hawk, what they contains. Folder and files you wouldn't have to write in are written in _italic_.
+First of all, let's see how is made Hawk, and how a page is generated with this engine. The following list displays the main folders of Hawk, what they contains. Folder and files you shouldn't have to write are written in _italic_.
 
 * **_cache_** : This folder contains the application cache files that are generated during script execution. It contains views pre-compilations, language files compilations, autoload cache, ...
 
