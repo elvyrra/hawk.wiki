@@ -3,10 +3,112 @@
 Hawk provides a powerful library that allows you to generate lists of elements, that are customisable, fast to generate and can be sorted, filtered, and paginated. The class allowing this feature is [ItemList](http://hawk-app.github.io/phpdoc/class-Hawk.ItemList.html).
 
 # Generate a list
-Generating a list is made by the ItemList constructor : 
+Generating a list is performed calling ItemList constructor. The following example is the constructor for the list displaying the users of a Hawk application.
+
 ```php
 <?php
-$list = new ItemList(array $param);
+// No display the default user 'Guest'
+$example = array('id' => array('$ne' => User::GUEST_USER_ID));
+
+$list = new ItemList(array(
+    'id' => 'admin-users-list',
+    'model' => 'User',
+    'action' => App::router()->getUri('list-users'),
+    'reference' => 'id',
+    'filter' => new DBExample($example),
+    'controls' => array(
+        array(
+            'icon' => 'plus',
+            'label' => Lang::get($this->_plugin . '.new-user-btn'),
+            'class' => 'btn-success',
+            'href' => App::router()->getUri("edit-user", array('username' => '_new')),
+            'target' => 'dialog',
+        ),
+    ),
+    'fields' => array(
+        'actions' => array(
+            'independant' => true,
+            'display' => function ($value, $field, $user) {
+                $return = Icon::make(array(
+                    'icon' => 'pencil',
+                    'class' => 'text-primary',
+                    'href' => App::router()->getUri('edit-user', array('username' => $user->username)),
+                    'target' => 'dialog'
+                ));
+                if($user->isRemovable()) {
+                    $return .= Icon::make(array(
+                        'icon' => 'close',
+                        'class' => 'text-danger delete-user',
+                        'data-user' => $user->username
+                    ));
+
+                    $return .= $user->active ?
+                        Icon::make(array(
+                            'icon' => 'lock',
+                            'class' => 'text-warning lock-user',
+                            'data-user' => $user->username
+                        )) :
+
+                        Icon::make(array(
+                            'icon' => 'unlock',
+                            'class' => 'text-success unlock-user',
+                            'data-user' => $user->username
+                        ));
+                }
+
+                return $return;
+            },
+            'search' => false,
+            'sort' => false,
+        ),
+        'username' => array(
+            'label' => Lang::get($this->_plugin . '.users-list-username-label'),
+        ),
+
+        'email' => array(
+            'label' => Lang::get($this->_plugin . '.users-list-email-label'),
+        ),
+
+        'roleId' => array(
+            'label' => Lang::get($this->_plugin . '.users-list-roleId-label'),
+            'sort' => false,
+            'search' => array(
+                'type' => 'select',
+                'options' => call_user_func(function () {
+                    $options = array();
+                    foreach(Role::getAll('id', array('id')) as $id => $role){
+                        $options[$id] = Lang::get('roles.role-' . $id . '-label');
+                    }
+                    return $options;
+                }),
+                'invitation' => Lang::get($this->_plugin . '.user-filter-status-all')
+            ),
+            'display' => function ($value) {
+                return Lang::get('roles.role-' . $value . '-label');
+            }
+        ),
+
+        'active' => array(
+            'label' => Lang::get($this->_plugin . '.users-list-active-label'),
+            'search' => false,
+            'sort' => false,
+            'class' => function ($value) {
+                return 'bold ' . ($value ? 'text-success' : 'text-danger');
+            },
+            'display' => function ($value) {
+                return $value ? Lang::get($this->_plugin . '.users-list-active') : Lang::get($this->_plugin . '.users-list-inactive');
+            }
+        ),
+
+        'createTime' => array(
+            'label' => Lang::get($this->_plugin . '.users-list-createTime-label'),
+            'search' => false,
+            'display' => function ($value) {
+                return date(Lang::get('main.date-format'), $value);
+            },
+        ),
+    )
+));
 ```
 
 Let's see all the parameters we can set in a list : 
