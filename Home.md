@@ -83,7 +83,7 @@ This paragraph explains how a HTTP request is treated by Hawk. Read this, it cou
 
 ## Autoload
 
-Autoload is one on the many axes we workes to make it simply. Their are few rules to generate your classes to make them available to autoload :
+Autoload is one on the many axes we worked to make it simply. Their are few rules to generate your classes to make them available to autoload :
 
 * The file containing your class must be names `<classname>.php`
 * The classes in a plugin must declare the namespace `Hawk\Plugin\<pluginNamespace>` where **pluginNamespace** is the name of your plugin folder, replacing any first word character by a capital letter, and removing all other characters. For instance, if you want to create the class MyClass in the plugin my-plugin, the file will contain :
