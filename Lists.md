@@ -112,19 +112,19 @@ $list = new ItemList(array(
 ```
 
 Let's see all the parameters we can set in a list : 
-* **id** [string] (mandatory) : The list identifier. This id will be written as attribute of the HTML list wrapper
-* **action** [string] (default the current URI) : The URI that will be used to refresh the list
-* **controls** [array] : This array contains the buttons to display on the top of the list. Each element ef this array is an array itself, contaning the button parameters.
+* **id** [string] (mandatory) : The list identifier. This id will be written as attribute of the HTML list wrapper.
+* **action** [string] (default the current URI) : The URI that will be used to refresh the list.
+* **controls** [array] : This array contains the buttons to display on the top of the list. Each element of this array is an array itself, containing the button parameters.
 * **fields** [array] : This array contains all the columns definitions to display in the list. We'll see how to define the fields and their properties later.
 * **sorts** [array] : The default sort directive to put on the list. The keys of this array represents the fields, and the values, the sort directions (DB::SORT_ASC or DB::SORT_DESC).
-* **binds** [array] : This parameter is used only if the parmeter **filter** is a string containing a SQL expression, and contains the binded values to send to the database
+* **binds** [array] : This parameter is used only if the parameter **filter** is a string containing a SQL expression, and contains the bind values to send to the database
 * **page** [int] : The default page to display( default 1)
 * **model** [string] : Represents the classname of the model to use to get the data. If this parameter is set, you won't have to set the parameters **table**, **reference** or **dbname**. All the information will be taken in the model class definition. All data taken from the database will be exported as instances of this model.
 * **table** [string] : You can define the table (or table join) where you want to retrieve data to display in the list.
-* **reference** [string|array] : This fields contain the field name that will be used to index the retrived data from the database. It can be a string contaning the field name, or an array of one element, containing in the key the field name in the SQl format, and as value the alias of this field. This can be useful if you set a table join in the parameter **table**.
+* **reference** [string|array] : This fields contain the field name that will be used to index the retrieved data from the database. It can be a string containing the field name, or an array of one element, containing in the key the field name in the SQl format, and as value the alias of this field. This can be useful if you set a table join in the parameter **table**.
 * **filter** [string|array|DBExample] : This parameters is the default filter to apply on the list. For example, it could be a filter on the elements which the autorId is the logged user. This parameter can have three formats : 
     * string : In this case, **filter** must be a valid SQL WHERE expression, without prepared statements
-    * array : in this case, **filter** is an array contaning two elements. The first one must be a valid SQL WHERE prepared statement, and the second one contains the binded values
+    * array : in this case, **filter** is an array containing two elements. The first one must be a valid SQL WHERE prepared statement, and the second one contains the bind values
     * DBExample : You can also provide a DBExample as filter (recommended)
 * **dbname** [string] : This string represents the DB instance name where to get data
 * **data** [array] : This parameter can be used if you want to display a static (or calculated) set of data in the list. If this parameter is set and not null, then the parameters **model**, **table**, **binds**, **reference**, **filter**, **dbname**, **group** will be ignored. Pagination, sorts and searches are available on static data.
@@ -137,16 +137,16 @@ Let's see all the parameters we can set in a list :
 
 
 ## The columns parameters
-In the parameters `fields` of your list parameters array, you will set all the columns to be displayed in the list. When the list will be contructed, each parameter array under `field` will be used to create a ItemListField. The keys of this array represent the column names, corresponding the list model properties (i.e defaultly the table column names in the database). Here is the list of the parameters you can set for a list field :
+In the parameters `fields` of your list parameters array, you will set all the columns to be displayed in the list. When the list will be constructed, each parameter array under `field` will be used to create a ItemListField. The keys of this array represent the column names, corresponding the list model properties (i.e by default, the table column names in the database). Here is the list of the parameters you can set for a list field :
 
-* **field** [string] : This parameter is the name of the field to get in the database. Defaultly, if you don't set this parameter, the field name will be the one you set as key.
-* **class** [string|callable] : Used to set a class to the cell contaning the field value. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data)
-* **title** [string|callable] : Used to set the attrobute 'title' to the cell contaning the field value. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data)
+* **field** [string] : This parameter is the name of the field to get in the database. By default, if you don't set this parameter, the field name will be the one you set as key.
+* **class** [string|callable] : Used to set a class to the cell containing the field value. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data)
+* **title** [string|callable] : Used to set the attribute 'title' to the cell containing the field value. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data)
 * **href** [string|callable] : Used to set the URL to load when the cell is clicked. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data)
 * **target** [string|callable] : Used to set the application section the page defined by **href** will be loaded. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data)
 * **onclick** [string|callable] : Used to set the JavaScript actions to execute on the cell click. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data)
 * **style** [string|callable] : Used to set the attribute `style` on the cell. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data).
-* **unit** [string|callable] : Used to set a unit to display afeter the cell value ($, €, ms, mL, ...). It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data).
+* **unit** [string|callable] : Used to set a unit to display after the cell value ($, €, ms, mL, ...). It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data).
 * **display** [string|callable] : This parameter is very useful when you want to customize the content of the cell, depending on the cell value. It can be a static string, or a function, getting three parameters : $value, $field (the parameter array itself), $line (the line data)
 * **sort** [boolean] : Set this parameter to false if you don't want the column to be sortable
 * **search** [boolean|array] : Defines the properties of the search field in the column header
