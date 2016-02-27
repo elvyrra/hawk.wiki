@@ -1,6 +1,6 @@
 # Generate a view
 
-As said previsouly, hawk implements a MVC pattern. So the controller get the data with the models, and inject them in a view, before return it. This section is dedicated to views.
+As said previsouly, Hawk implements a MVC pattern. So the controller get the data with the models, and inject them in a view, before return it. This section is dedicated to views.
 
 Views in hawk are html files, usually with the extension .tpl (you can change the extension if you want). We'll first see the syntax in a view, then how to use them in a controller.
 
