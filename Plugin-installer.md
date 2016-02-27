@@ -16,7 +16,7 @@ Four methods must be defined because they are abstract in `\Hawk\PluginInstaller
 * **deactivate()** : This method is executed after the flag 'active' has been passed to 0 in the database. Usually, it removes the permissions and menu items that have been created in the method `activate`.
 
 # Settings
-Another method, `settings()`, is defaultly commented in the pluign installer. This method is not required. It must be defined when you want the administrator can modify plugin preferences. In this method, you will usually generate a form that will be displayed to the user when he clicks on the button "settings" on the plugins management page. The best practice for this method is to generate a form, then if it is submitted (`$form->submitted()`), you will register the form value in the table Option of your database, else, you will display the form (`return $form->display();`).
+Another method, `settings()`, is commented by default in the plugin installer. This method is not required. It must be defined when you want the administrator can modify plugin preferences. In this method, you will usually generate a form that will be displayed to the user when he clicks on the button "settings" on the plugins management page. The best practice for this method is to generate a form, then if it is submitted (`$form->submitted()`), you will register the form value in the table Option of your database, else, you will display the form (`return $form->display();`).
 
 # Updates
 Other methods can be defined in your plugin in each release you push in production. For instance, if you pushed a new version v1.5.2, you can implement the method `public function v1_5_2()`. The actions implemented in this method will be executed when the plugin is updated to this version. These methods usually are implemented when you have database modifications between two versions, and needs to apply them when the user updates the plugin. They are not required, and will be called only if existing.
@@ -143,7 +143,7 @@ class Installer extends PluginInstaller{
                 return $form->response(Form::STATUS_SUCCESS);
             }
             catch(\Exception $e){
-                // Return an error occured
+                // Return an error occurred
                 return $form->response(Form::STATUS_ERROR, $e->getMessage());
             }
         }
