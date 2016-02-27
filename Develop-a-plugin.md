@@ -11,12 +11,12 @@ This wiki will explain how to create your own plugin, install it, add the menu i
 A new plugin is a folder in the main folder `plugins`, where you define the features you want to add. To create your plugin, Hawk integrates a form that will create the plugin structure. Go on your application, in the plugins manager :
 (img menu-plugins.png)
 
-Then click on the button "Create a plugin", fill the form that appears, and valid (for our example, the plugin name wille be "stock"). The structure of the plugin is created.
+Then click on the button "Create a plugin", fill the form that appears, and valid (for our example, the plugin name will be "stock"). The structure of the plugin is created.
 
 Now, you can see in the folder "plugins" that a folder with the name you filled appears. Let's see the structure of your plugin.
 
 ## Plugin structure
-The plugin folder contains the followin elements :
+The plugin folder contains the following elements :
 
 > * **classes** : This folder can contains utility classes you could need to develop for your plugin. Basically, a class is also integrated to this folder : Installer. This file **must never be removed**, because the class inside defines the actions to perform for your plugin on installation, activation, uninstallation and deactivation. Usually, installation will create the tables your plugin needs to work, activation will create the menu items to access it, and permissions to protect it, and deactivation and uninstallation do the opposite operations.
 
