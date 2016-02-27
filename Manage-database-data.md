@@ -73,7 +73,7 @@ StockElement::getById($id)->delete();
 ### DBExamples
 You can see in the previous example that we used a class named [DBExample](http://hawk-app.github.io/phpdoc/class-Hawk.DBExample.html). DBExample is a class that has been created to simplify SQL expressions, and ensure no SQL injection are possible.
 
-The idea of this class is that you define your 'WHERE' SQL expression as an structured array. The syntax is near the one used for `MongoDB` queries. Then, when your example is parsed by the class DB or Model, it is parsed to a prepared statement and binded values are automatically created. I think that some examples could be more fine. Let's start with the instruction to get the element named 'element-name' : 
+The idea of this class is that you define your 'WHERE' SQL expression as an structured array. The syntax is near the one used for `MongoDB` queries. Then, when your example is parsed by the class DB or Model, it is parsed to a prepared statement and bind values are automatically created. I think that some examples could be more fine. Let's start with the instruction to get the element named 'element-name' : 
 
 ```php
 /**
