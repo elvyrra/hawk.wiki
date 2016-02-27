@@ -48,7 +48,7 @@ class StockController extends Controller{
 }
 ```
 
-## 3. display translations in views
+## 3. Display translations in views
 To display a language translation in a view, use the view plugin `text`. With the previous example, you just have to write : 
 
 ```html
@@ -56,7 +56,7 @@ To display a language translation in a view, use the view plugin `text`. With th
 ```
 
 ## 4. Expose translations to be accessible in JavaScript
-You could need to use language keys in JavaScript, for example to display a confirmation message before performing an action. To do that, you must expose your key to JavaScript. Defaultly, for performances, only keys in the language files 'javascript' and 'form' are exposed. To add your language keys from your controller : 
+You could need to use language keys in JavaScript, for example to display a confirmation message before performing an action. To do that, you must expose your key to JavaScript. By default, for performances, only keys in the language files 'javascript' and 'form' are exposed. To add your language keys from your controller : 
 
 ```php
 <?php
