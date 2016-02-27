@@ -38,7 +38,7 @@ A view file is an HTML file that use specific tags to display data. All tags are
 {{ $var ? htmlentities($var) : 'Hello' }}
 ```
 
-* `{if($c1)}...{elsif($c2)}...{else}...{/if}` : Conditionnal displaying. $c1 and $c2 are written in a PHP syntax like
+* `{if($c1)}...{elsif($c2)}...{else}...{/if}` : Conditional displaying. $c1 and $c2 are written in a PHP syntax like
 
 * `{foreach($array as $index => $key)}...{/foreach}` : Loop on an array
 
@@ -77,17 +77,17 @@ Another aspect that is very powerful in views is the views plugins. Views plugin
 We'll see just after that how to develop your own view plugin. Basically, there exist the following plugins in Hawk : 
 
 * `{accordion id="accordionId(optional)" panels="{$panels}" selected="{$selectedPanel}" }` : This displays an accordion on the panels defined in `$panels`. 
-    * **id** : Represents the id attribute that will be set on the accordion wrapper. Defaultly, a uniqid is generated.
+    * **id** : Represents the id attribute that will be set on the accordion wrapper. By default, a uniqid is generated.
     * **selected** : Represents the name (or index) of the first selected panel.
-    * **panels** : Must an array, where each element is an associated array it self, contaning the following properties : 
+    * **panels** : Must an array, where each element is an associated array it self, containing the following properties : 
         * **type** (optional, default 'default') : The type of panel (default, primary, info, success, warning or danger)
         * **id** (optional, default uniqid()) : The id attribute that will be set on the panel node.
         * **title** : The panel title, displayed in the panel header
         * **content** : The panel content
 
-* `{button icon="trash" label="Delete" _attrs="{$attributes}" }` : Display a button with the icon 'trash' and the label 'Delete'. `$attributes` is an array contaning all the HTML attributes you want to apply on the button. You can also write each element of `$attributes` directly in the plugin parameters. For example : `{button icon="trash" label="Delete" class="btn-danger" onclick="clickFunction"}
+* `{button icon="trash" label="Delete" _attrs="{$attributes}" }` : Display a button with the icon 'trash' and the label 'Delete'. `$attributes` is an array containing all the HTML attributes you want to apply on the button. You can also write each element of `$attributes` directly in the plugin parameters. For example : `{button icon="trash" label="Delete" class="btn-danger" onclick="clickFunction"}
 
-* `{form id="form-id" content="{$formContent}"} : This will display the instanciated form that has the id 'form-id'. if 'content' is not defined, the default form displaying will be used, else, the form tag will have the content `$formContent`.
+* `{form id="form-id" content="{$formContent}"} : This will display the instantiated form that has the id 'form-id'. if 'content' is not defined, the default form displaying will be used, else, the form tag will have the content `$formContent`.
 
 * `{import file="filename.tpl"}` : This import another view in the current view. all the execution context will be transmitted to the imported view. The paths defined in the attribute 'file' is relative to the current view path, except if you start the path by '/'.
 
