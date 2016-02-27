@@ -77,13 +77,13 @@ App::router()->get($routeId, $routePath, $params);
 * **$params** are the route parameters. This array contains the following properties : 
     * **action** (mandatory) : The controller method to call for this route, formatted like this : "<controllerClass>.<method>"
     * **where** (mandatory only if the path has variables : This array defines, for each variable defined in the route path, the regular expression it has to match (without delimiters).
-    * **auth** (optionnal) : Add an authorization condition for the route
+    * **auth** (optional) : Add an authorization condition for the route
 
-if you want your route to be accessible for serveral HTTP methods, then use App::router()->any(...); 
+if you want your route to be accessible for several HTTP methods, then use App::router()->any(...); 
 
 
 ## Prefix all routes URIs
-To be sure the routes defined in your plugin don't have conflicts with other paths defined in other plugins, we advice you prefixing all the routes of your plugin by it name. To be less heavy to prefiw each route, you can use 
+To be sure the routes defined in your plugin don't have conflicts with other paths defined in other plugins, we advice you prefixing all the routes of your plugin by it name. To be less heavy to prefix each route, you can use 
 
 ```php
 App::router()->prefix($prefix, function(){
