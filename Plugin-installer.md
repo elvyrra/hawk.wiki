@@ -15,7 +15,7 @@ Four methods must be defined because they are abstract in `\Hawk\PluginInstaller
 
 * **deactivate()** : This method is executed after the flag 'active' has been passed to 0 in the database. Usually, it removes the permissions and menu items that have been created in the method `activate`.
 
-# settings
+# Settings
 Another method, `settings()`, is defaultly commented in the pluign installer. This method is not required. It must be defined when you want the administrator can modify plugin preferences. In this method, you will usually generate a form that will be displayed to the user when he clicks on the button "settings" on the plugins management page. The best practice for this method is to generate a form, then if it is submitted (`$form->submitted()`), you will register the form value in the table Option of your database, else, you will display the form (`return $form->display();`).
 
 # Updates
