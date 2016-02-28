@@ -234,11 +234,12 @@ $where = new DBExample(array(
 ));
 ```
 
-The class DBExample can be used in Models as wee saw, and can be used in the class DB : 
+The class DBExample can be used in Models as we saw, and can be used in the class DB : 
 ```php
-$example = new DBExample(array(
+$where = new DBExample(array(
     'id' => 1
 ));
+
 $users = App::db()->select(array(
     'from' => 'User',
     'where' => $where
